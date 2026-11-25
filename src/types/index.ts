@@ -88,3 +88,34 @@ export interface GalleryItem {
   teluguDescription: string;
   isRealAsset?: boolean;
 }
+
+export type DeliveryStatus = 
+  | 'placed'
+  | 'preparing'
+  | 'packed'
+  | 'out_for_delivery'
+  | 'delivered';
+
+export interface TrackedOrder {
+  orderId: string;
+  customerName: string;
+  customerPhone: string;
+  addressOrTable: string;
+  orderType: OrderType;
+  status: DeliveryStatus;
+  statusTimestamp: string;
+  riderName: string;
+  riderPhone: string;
+  riderVehicle: string;
+  estimatedMinutes: number;
+  items: { name: string; quantity: number; price: number }[];
+  subtotal: number;
+  taxes: number;
+  deliveryFee: number;
+  total: number;
+  paymentMethod: PaymentMethod;
+  paymentStatus: string;
+  trackingUrl: string;
+  outForDeliveryNotified?: boolean;
+  createdAt: string;
+}

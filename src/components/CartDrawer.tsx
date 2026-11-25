@@ -21,10 +21,12 @@ import {
   Phone,
   ShieldCheck,
   ExternalLink,
-  ChevronRight
+  ChevronRight,
+  Navigation
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useOrderTracking } from '../context/OrderTrackingContext';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { PaymentMethod } from '../types';
 
@@ -64,12 +66,14 @@ export const CartDrawer: React.FC = () => {
   } = useCart();
 
   const { language, t } = useLanguage();
+  const { openTrackerForOrder, saveAndTrackOrder } = useOrderTracking();
 
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [addressOrTable, setAddressOrTable] = useState('');
   const [notes, setNotes] = useState('');
   const [orderError, setOrderError] = useState('');
+  const [linkCopied, setLinkCopied] = useState(false);
 
   // Payment State
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
@@ -194,6 +198,20 @@ export const CartDrawer: React.FC = () => {
     setTimeout(() => {
       setIsProcessing(false);
       setCompletedOrder(receipt);
+      saveAndTrackOrder({
+        orderId: receipt.orderId,
+        customerName: receipt.customerName,
+        customerPhone: receipt.customerPhone,
+        addressOrTable: receipt.addressOrTable,
+        orderType: receipt.orderType,
+        items: receipt.items,
+        subtotal: receipt.subtotal,
+        taxes: receipt.taxes,
+        deliveryFee: receipt.deliveryFee,
+        total: receipt.total,
+        paymentMethod: receipt.paymentMethod,
+        paymentStatus: receipt.paymentStatus
+      });
       clearCart();
     }, 600);
   };
@@ -359,16 +377,77 @@ export const CartDrawer: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Live Delivery Tracking Link & Actions */}
+                <div className="p-3.5 rounded-2xl bg-charcoal-900 border border-gold-500/40 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-gold-300 flex items-center space-x-1.5">
+                      <Bike className="w-4 h-4 text-leaf-400" />
+                      <span>Live Order Tracking Link</span>
+                    </span>
+                    <span className="text-[10px] text-cream-400">Share with Customer</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      readOnly
+                      value={`${window.location.origin}/?track=${completedOrder.orderId}`}
+                      className="flex-1 bg-charcoal-950 border border-charcoal-700 rounded-xl px-2.5 py-1.5 text-[11px] font-mono text-gold-300 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(`${window.location.origin}/?track=${completedOrder.orderId}`);
+                        setLinkCopied(true);
+                        setTimeout(() => setLinkCopied(false), 2000);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-750 text-cream-100 border border-charcoal-700 text-xs font-semibold flex items-center space-x-1"
+                    >
+                      {linkCopied ? <Check className="w-3.5 h-3.5 text-leaf-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{linkCopied ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        openTrackerForOrder(completedOrder.orderId);
+                        setIsCartOpen(false);
+                      }}
+                      className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-charcoal-950 font-bold text-xs flex items-center justify-center space-x-1.5 shadow transition"
+                    >
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>Track Live Delivery</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const trackingUrl = `${window.location.origin}/?track=${completedOrder.orderId}`;
+                        const cleanPhone = completedOrder.customerPhone.replace(/\D/g, '');
+                        const phoneWithCountry = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+                        const msg = `*Sri Konaseema Ruchulu* 🌾\nNamaskaram *${completedOrder.customerName}* Garu!\nYour food order #${completedOrder.orderId} is confirmed.\n📍 Track your live delivery here: ${trackingUrl}\nDhanyavaadamulu! 🙏`;
+                        window.open(`https://wa.me/${phoneWithCountry}?text=${encodeURIComponent(msg)}`, '_blank');
+                      }}
+                      className="w-full py-2.5 px-3 rounded-xl bg-leaf-600 hover:bg-leaf-500 text-white font-bold text-xs flex items-center justify-center space-x-1.5 shadow transition"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>WhatsApp Customer</span>
+                    </button>
+                  </div>
+                </div>
+
                 {/* Direct Action Buttons */}
                 <div className="space-y-2 pt-1">
                   <a
                     href={`https://wa.me/${RESTAURANT_INFO.whatsAppPhone}?text=${encodeURIComponent(`Hello Sri Konaseema Ruchulu, I have placed Order #${completedOrder.orderId}. Customer: ${completedOrder.customerName}. Please confirm kitchen status.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 px-4 rounded-xl bg-leaf-600 hover:bg-leaf-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center space-x-2 shadow-leaf-glow transition-all"
+                    className="w-full py-2.5 px-4 rounded-xl bg-charcoal-850 hover:bg-charcoal-800 text-leaf-400 border border-leaf-500/40 font-semibold text-xs flex items-center justify-center space-x-2 transition-all"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Track on WhatsApp (+91 {RESTAURANT_INFO.phone})</span>
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Restaurant Support WhatsApp</span>
                   </a>
 
                   <div className="grid grid-cols-2 gap-2">

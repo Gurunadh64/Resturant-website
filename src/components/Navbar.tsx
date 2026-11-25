@@ -10,17 +10,20 @@ import {
   Sun,
   Moon,
   Headphones,
-  ChevronRight
+  ChevronRight,
+  Bike
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
+import { useOrderTracking } from '../context/OrderTrackingContext';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 export const Navbar: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
   const { totalItems, setIsCartOpen } = useCart();
   const { theme, toggleTheme } = useTheme();
+  const { activeOrder, openTrackerForOrder, setIsTrackingModalOpen } = useOrderTracking();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -172,6 +175,23 @@ export const Navbar: React.FC = () => {
                 </button>
               </div>
 
+              {/* Live Order Tracker Button */}
+              <button
+                onClick={() => {
+                  if (activeOrder) {
+                    setIsTrackingModalOpen(true);
+                  } else {
+                    openTrackerForOrder('SKR-842910');
+                  }
+                }}
+                className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-charcoal-850 hover:bg-charcoal-800 text-[11px] font-semibold text-leaf-300 hover:text-leaf-200 border border-leaf-500/40 hover:border-leaf-400 transition-all shadow-sm"
+                title="Track Order Delivery Status"
+                aria-label="Track Order Delivery"
+              >
+                <Bike className="w-3.5 h-3.5 text-leaf-400 animate-pulse" />
+                <span className="hidden sm:inline">{language === 'te' ? 'ఆర్డర్ ట్రాకింగ్' : 'Track Order'}</span>
+              </button>
+
               {/* Table Reservation Section - Adjusted slightly to the right with distinct separation */}
               <div className="pl-1 sm:pl-2">
                 <a
@@ -239,6 +259,22 @@ export const Navbar: React.FC = () => {
                 <span className="px-2 py-0.5 rounded bg-charcoal-800 text-cream-300 border border-charcoal-700 text-[10px]">
                   {theme === 'dark' ? 'Turn on Light' : 'Turn on Dark'}
                 </span>
+              </button>
+
+              {/* Mobile Order Tracker CTA */}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (activeOrder) {
+                    setIsTrackingModalOpen(true);
+                  } else {
+                    openTrackerForOrder('SKR-842910');
+                  }
+                }}
+                className="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-charcoal-900 border border-leaf-500/50 text-leaf-300 font-bold text-xs"
+              >
+                <Bike className="w-4 h-4 text-leaf-400" />
+                <span>{language === 'te' ? 'లైవ్ ఆర్డర్ డెలివరీ ట్రాకింగ్' : 'Live Order Delivery Tracking'}</span>
               </button>
 
               {/* Mobile Reservation CTA */}
