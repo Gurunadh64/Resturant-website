@@ -7,7 +7,9 @@ import {
   AlertCircle, 
   Sparkles,
   ShoppingBag,
-  Filter
+  Filter,
+  Eye,
+  X
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useCart } from '../context/CartContext';
@@ -22,6 +24,7 @@ export const MenuSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<MenuCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [filterSpicyOnly, setFilterSpicyOnly] = useState(false);
+  const [previewItem, setPreviewItem] = useState<typeof MENU_ITEMS[0] | null>(null);
 
   // Filter categories based on active dietary mode
   const availableCategories = useMemo(() => {
@@ -279,29 +282,42 @@ export const MenuSection: React.FC = () => {
                   className="rounded-2xl bg-charcoal-850 border border-charcoal-800 hover:border-gold-500/40 transition-all duration-300 flex flex-col justify-between overflow-hidden group shadow-md hover:-translate-y-1"
                 >
                   {/* Top Image + Indicators */}
-                  <div className="relative h-48 overflow-hidden bg-charcoal-900">
+                  <div 
+                    onClick={() => setPreviewItem(item)}
+                    className="relative h-56 sm:h-60 overflow-hidden bg-charcoal-900 cursor-pointer group/img select-none"
+                    title={language === 'te' ? 'చిత్రాన్ని పెద్దదిగా చూడండి' : 'Click to view full photo'}
+                  >
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-850 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-850 via-charcoal-950/20 to-transparent" />
+
+                    {/* Hover Zoom Prompt */}
+                    <div className="absolute inset-0 bg-charcoal-950/40 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                      <span className="px-3.5 py-1.5 rounded-full bg-charcoal-900/90 border border-gold-500/60 text-gold-300 text-xs font-semibold flex items-center space-x-1.5 shadow-xl transform translate-y-2 group-hover/img:translate-y-0 transition-transform duration-300 backdrop-blur-sm">
+                        <Eye className="w-3.5 h-3.5 text-gold-400" />
+                        <span>{language === 'te' ? 'పెద్దదిగా చూడండి' : 'Quick Preview'}</span>
+                      </span>
+                    </div>
 
                     {/* Veg / Non-Veg Indicator */}
-                    <div className="absolute top-3 left-3 bg-charcoal-950/80 backdrop-blur-sm p-1.5 rounded-lg border border-charcoal-700 flex items-center space-x-1.5">
+                    <div className="absolute top-3 left-3 bg-charcoal-950/85 backdrop-blur-sm p-1.5 rounded-lg border border-charcoal-700 flex items-center space-x-1.5 shadow-md">
                       <span className={`w-3 h-3 rounded-full flex items-center justify-center border ${
                         item.isVeg ? 'border-leaf-400 bg-leaf-500/20' : 'border-guntur-500 bg-guntur-500/20'
                       }`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${item.isVeg ? 'bg-leaf-400' : 'bg-guntur-500'}`} />
                       </span>
-                      <span className="text-[10px] font-bold text-cream-200">
+                      <span className="text-[10px] font-bold text-cream-200 uppercase">
                         {item.isVeg ? (language === 'te' ? 'వెజ్' : 'Veg') : (language === 'te' ? 'నాన్-వెజ్' : 'Non-Veg')}
                       </span>
                     </div>
 
                     {/* Spice Indicator */}
                     {item.isSpicy && (
-                      <div className="absolute top-3 right-3 bg-charcoal-950/80 backdrop-blur-sm px-2 py-1 rounded-lg border border-guntur-500/30 flex items-center space-x-0.5">
+                      <div className="absolute top-3 right-3 bg-charcoal-950/85 backdrop-blur-sm px-2 py-1 rounded-lg border border-guntur-500/30 flex items-center space-x-0.5 shadow-md">
                         {[...Array(item.spiceLevel || 2)].map((_, i) => (
                           <Flame key={i} className="w-3 h-3 text-guntur-500 fill-guntur-500" />
                         ))}
@@ -310,8 +326,9 @@ export const MenuSection: React.FC = () => {
 
                     {/* Bestseller Badge */}
                     {item.isBestseller && (
-                      <div className="absolute bottom-3 left-3 bg-gold-500 text-charcoal-950 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider">
-                        {t('bestsellerBadge')}
+                      <div className="absolute bottom-3 left-3 bg-gradient-to-r from-amber-500 to-gold-500 text-charcoal-950 px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider shadow-md flex items-center space-x-1">
+                        <Sparkles className="w-3 h-3" />
+                        <span>{t('bestsellerBadge')}</span>
                       </div>
                     )}
                   </div>
@@ -408,6 +425,130 @@ export const MenuSection: React.FC = () => {
             {language === 'te' ? 'కార్ట్ మరియు బిల్లు చూడండి' : 'Open Cart & Checkout'}
           </button>
         </div>
+
+        {/* Dish High-Res Culinary Preview Modal */}
+        {previewItem && (
+          <div 
+            className="fixed inset-0 z-50 bg-charcoal-950/85 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn"
+            onClick={() => setPreviewItem(null)}
+          >
+            <div 
+              className="relative max-w-xl w-full bg-charcoal-900 border border-gold-500/50 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Image Header */}
+              <div className="relative h-64 sm:h-80 w-full bg-charcoal-950 overflow-hidden">
+                <img
+                  src={previewItem.image}
+                  alt={previewItem.name}
+                  className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-transparent to-black/40" />
+
+                {/* Close Button */}
+                <button
+                  onClick={() => setPreviewItem(null)}
+                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-charcoal-950/80 hover:bg-gold-500 hover:text-charcoal-950 text-cream-100 flex items-center justify-center border border-charcoal-700 transition-colors shadow-lg z-10"
+                  aria-label="Close preview"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+
+                {/* Veg / Non-Veg badge */}
+                <div className="absolute top-4 left-4 bg-charcoal-950/90 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-charcoal-700 flex items-center space-x-1.5 shadow-md">
+                  <span className={`w-3 h-3 rounded-full flex items-center justify-center border ${
+                    previewItem.isVeg ? 'border-leaf-400 bg-leaf-500/20' : 'border-guntur-500 bg-guntur-500/20'
+                  }`}>
+                    <span className={`w-1.5 h-1.5 rounded-full ${previewItem.isVeg ? 'bg-leaf-400' : 'bg-guntur-500'}`} />
+                  </span>
+                  <span className="text-xs font-bold text-cream-200 uppercase">
+                    {previewItem.isVeg ? (language === 'te' ? 'వెజిటేరియన్' : 'Vegetarian') : (language === 'te' ? 'నాన్-వెజ్' : 'Non-Veg')}
+                  </span>
+                </div>
+
+                {/* Bestseller Badge */}
+                {previewItem.isBestseller && (
+                  <div className="absolute bottom-4 left-4 bg-gradient-to-r from-amber-500 to-gold-500 text-charcoal-950 px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider shadow-lg flex items-center space-x-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{t('bestsellerBadge')}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6">
+                <p className="font-telugu text-gold-400 text-sm font-semibold mb-1">
+                  {previewItem.teluguName}
+                </p>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-display font-bold text-2xl text-cream-50">
+                    {previewItem.name}
+                  </h3>
+                  {previewItem.isSpicy && (
+                    <div className="flex items-center space-x-1 bg-guntur-500/10 px-2.5 py-1 rounded-lg border border-guntur-500/30">
+                      {[...Array(previewItem.spiceLevel || 2)].map((_, i) => (
+                        <Flame key={i} className="w-4 h-4 text-guntur-500 fill-guntur-500" />
+                      ))}
+                      <span className="text-xs font-bold text-guntur-400 ml-1">
+                        {language === 'te' ? 'ఆంధ్ర కారం' : 'Andhra Spicy'}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <p className="text-sm text-cream-200 mt-3 leading-relaxed">
+                  {language === 'te' ? previewItem.teluguDescription : previewItem.description}
+                </p>
+
+                {/* Modal Footer: Price & Add to Cart */}
+                <div className="mt-6 pt-5 border-t border-charcoal-800 flex items-center justify-between">
+                  <div>
+                    <span className="text-xs text-cream-400 block">
+                      {previewItem.portion || (language === 'te' ? '1 ప్లేట్' : 'Standard Portion')}
+                    </span>
+                    <div className="flex items-baseline space-x-1 mt-0.5">
+                      <span className="text-sm text-gold-400 font-semibold">₹</span>
+                      <span className="text-2xl font-black text-cream-50">{previewItem.price}</span>
+                    </div>
+                  </div>
+
+                  {(() => {
+                    const previewQty = getItemQuantity(previewItem.id);
+                    return previewQty === 0 ? (
+                      <button
+                        onClick={() => addToCart(previewItem, 1)}
+                        className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gold-500 text-charcoal-950 font-bold text-sm hover:bg-gold-400 active:scale-95 transition-all shadow-gold-glow"
+                      >
+                        <Plus className="w-4 h-4" />
+                        <span>{t('addToCart')}</span>
+                      </button>
+                    ) : (
+                      <div className="inline-flex items-center space-x-3 bg-charcoal-950 border border-gold-500/50 rounded-xl px-2 py-1.5 shadow-md">
+                        <button
+                          onClick={() => updateQuantity(previewItem.id, previewQty - 1)}
+                          className="p-1 rounded-lg text-cream-300 hover:text-gold-400 hover:bg-charcoal-800 transition-colors"
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus className="w-4 h-4" />
+                        </button>
+                        <span className="text-sm font-bold text-gold-400 px-2 min-w-[1.5rem] text-center">
+                          {previewQty}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(previewItem.id, previewQty + 1)}
+                          className="p-1 rounded-lg text-cream-300 hover:text-gold-400 hover:bg-charcoal-800 transition-colors"
+                          aria-label="Increase quantity"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+                    );
+                  })()}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

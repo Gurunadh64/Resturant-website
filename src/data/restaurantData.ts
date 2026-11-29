@@ -73,7 +73,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: false,
     spiceLevel: 1,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=1200&q=85',
     portion: 'Unlimited on leaf (Dine-in)'
   },
   {
@@ -88,7 +88,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 3,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
   {
@@ -102,7 +102,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=85',
     portion: 'Full Thali'
   },
 
@@ -119,7 +119,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 2,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=85',
     portion: 'Single / Family Pack'
   },
   {
@@ -134,7 +134,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 3,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
   {
@@ -149,7 +149,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 2,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
   {
@@ -163,7 +163,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
   {
@@ -177,7 +177,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: false,
     spiceLevel: 1,
-    image: 'https://images.unsplash.com/photo-1642821373181-696a54913e9a?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
 
@@ -194,7 +194,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 3,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1200&q=85',
     portion: 'Platter'
   },
   {
@@ -208,7 +208,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1200&q=85',
     portion: 'Regular'
   },
   {
@@ -223,7 +223,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 2,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=85',
     portion: 'Platter'
   },
   {
@@ -237,7 +237,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1527477321005-4d45d724c877?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1200&q=85',
     portion: '5 Pcs'
   },
   {
@@ -251,7 +251,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false,
     isSpicy: true,
     spiceLevel: 3,
-    image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 2'
   },
   {
@@ -266,7 +266,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 2,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1545247181-516773ca838b?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
   {
@@ -280,7 +280,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false,
     isSpicy: true,
     spiceLevel: 3,
-    image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85',
     portion: 'Starter Bowl'
   },
   {
@@ -295,7 +295,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: true,
     spiceLevel: 3,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1545247181-516773ca838b?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1606471191009-63994c53433b?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
 
@@ -311,7 +311,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: false,
     spiceLevel: 1,
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=85',
     portion: 'Platter'
   },
   {
@@ -325,7 +325,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=85',
     portion: 'Platter'
   },
   {
@@ -339,7 +339,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: false,
     spiceLevel: 1,
-    image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=1200&q=85',
     portion: 'Bowl'
   },
   {
@@ -353,7 +353,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85',
     portion: 'Platter'
   },
   {
@@ -368,7 +368,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isSpicy: false,
     spiceLevel: 1,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=1200&q=85',
     portion: 'Bowl'
   },
   {
@@ -382,7 +382,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=85',
     portion: 'Platter'
   },
 
@@ -398,7 +398,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=85',
     portion: '1 Plate'
   },
   {
@@ -412,7 +412,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: false,
     spiceLevel: 1,
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=85',
     portion: '4 Pcs'
   },
 
@@ -428,7 +428,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false,
     isSpicy: true,
     spiceLevel: 2,
-    image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
   {
@@ -442,7 +442,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: false,
     spiceLevel: 1,
-    image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=1200&q=85',
     portion: 'Serves 1-2'
   },
 
@@ -457,7 +457,7 @@ export const MENU_ITEMS: MenuItem[] = [
     teluguDescription: 'అల్లం, పచ్చిమిర్చి, కొత్తిమీర, కరివేపాకు తిరగమాతతో చల్లని కమ్మని మసాలా మజ్జిగ.',
     isVeg: true,
     isSpicy: false,
-    image: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=1200&q=85',
     portion: 'Tall Glass'
   },
   {
@@ -470,7 +470,7 @@ export const MENU_ITEMS: MenuItem[] = [
     teluguDescription: 'సంప్రదాయ ఇత్తడి గిన్నెలో నురుగుతో ఘుమఘుమలాడే తాజా ఫిల్టర్ కాఫీ.',
     isVeg: true,
     isSpicy: false,
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=85',
     portion: '1 Tumbler'
   },
 
@@ -486,7 +486,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true,
     isSpicy: false,
     isBestseller: true,
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=1200&q=85',
     portion: '2 Pcs'
   },
   {
@@ -499,7 +499,7 @@ export const MENU_ITEMS: MenuItem[] = [
     teluguDescription: 'కుంకుమపువ్వు, బాదం పలుకులతో ఉడికించిన ఆప్రికాట్ స్వీట్, వనిల్లా ఐస్ క్రీమ్ కలయిక.',
     isVeg: true,
     isSpicy: false,
-    image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=85',
     portion: '1 Cup'
   }
 ];
