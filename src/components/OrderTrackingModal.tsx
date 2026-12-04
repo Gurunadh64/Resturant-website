@@ -17,7 +17,7 @@ import {
   Sparkles,
   Smartphone
 } from 'lucide-react';
-import { useOrderTracking } from '../context/OrderTrackingContext';
+import { useOrderTracking, buildTrackingUrl } from '../context/OrderTrackingContext';
 import { useLanguage } from '../context/LanguageContext';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { DeliveryStatus } from '../types';
@@ -52,7 +52,7 @@ export const OrderTrackingModal: React.FC = () => {
 
   if (!isTrackingModalOpen || !activeOrder) return null;
 
-  const trackingUrl = activeOrder.trackingUrl || `${window.location.origin}/?track=${activeOrder.orderId}`;
+  const trackingUrl = buildTrackingUrl(activeOrder.orderId);
 
   const formatCountdown = (totalSec: number) => {
     const mins = Math.floor(totalSec / 60);

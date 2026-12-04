@@ -510,7 +510,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     title: 'Spacious Family Dining Hall',
     teluguTitle: 'విశాలమైన ఫ్యామిలీ డైనింగ్ హాల్',
     category: 'interior',
-    imageUrl: '/images/restaurant-interior-hall.jpg',
+    imageUrl: './images/restaurant-interior-hall.jpg',
     description: 'Our primary air-conditioned dining hall featuring comfortable blue cushioned seating, golden yellow pillars, polished wooden flooring, and warm ambient ceiling lights.',
     teluguDescription: 'నీలిరంగు కుషన్ సీట్లు, పసుపు స్తంభాలు, చెక్క ఫ్లోరింగ్ మరియు ఆధునిక లైటింగ్‌తో కూడిన విశాలమైన ఏసీ డైనింగ్ హాల్.',
     isRealAsset: true
@@ -520,7 +520,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     title: 'Lively Dining Atmosphere & Caring Staff',
     teluguTitle: 'హాయిగా ఉండే వాతావరణం మరియు శ్రద్ధగల సిబ్బంది',
     category: 'atmosphere',
-    imageUrl: '/images/restaurant-dining-atmosphere.jpg',
+    imageUrl: './images/restaurant-dining-atmosphere.jpg',
     description: 'Our vibrant dining environment showing happy families, travellers, and our attentive team delivering warm Andhra hospitality.',
     teluguDescription: 'సంతోషకరమైన కుటుంబాలు, ప్రయాణికులు మరియు స్నేహపూర్వక సేవా సిబ్బందితో కూడిన ప్రత్యక్ష రెస్టారెంట్ వాతావరణం.',
     isRealAsset: true
@@ -530,7 +530,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     title: 'Bypass Road Entrance & Ample Parking',
     teluguTitle: 'బైపాస్ రోడ్ ప్రవేశద్వారం & విశాల పార్కింగ్',
     category: 'exterior',
-    imageUrl: '/images/restaurant-exterior-entrance.jpg',
+    imageUrl: './images/restaurant-exterior-entrance.jpg',
     description: 'Conveniently located on the Piduguralla Bypass Road with dedicated, wide parking space for family cars, SUVs, and highway travellers.',
     teluguDescription: 'పిడుగురాళ్ల బైపాస్ రోడ్‌లో కార్లు, వాహనాల కోసం విశాలమైన పార్కింగ్ సదుపాయంతో సులభమైన ప్రవేశం.',
     isRealAsset: true

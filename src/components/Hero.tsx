@@ -24,7 +24,7 @@ export const Hero: React.FC = () => {
       {/* Background Image with Dark & Light Vignette and Golden Ambiance */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/restaurant-dining-atmosphere.jpg"
+          src="./images/restaurant-dining-atmosphere.jpg"
           alt="Sri Konaseema Ruchulu Family Restaurant Dining Environment"
           className="w-full h-full object-cover object-center transform scale-105 filter brightness-[0.4] dark:brightness-[0.35] contrast-[1.12]"
         />
@@ -56,7 +56,7 @@ export const Hero: React.FC = () => {
           {/* Circular Brand Logo Emblem - Prominently Enlarged */}
           <div className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 mb-4 filter drop-shadow-[0_0_35px_rgba(212,175,55,0.6)] hover:scale-105 transition-transform duration-300">
             <img
-              src="/images/logo.svg"
+              src="./images/logo.svg"
               alt="Sri Konaseema Ruchulu Family Restaurant Emblem Logo"
               className="w-full h-full object-contain"
             />

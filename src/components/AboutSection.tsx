@@ -46,7 +46,7 @@ export const AboutSection: React.FC = () => {
             {/* Primary Real Interior Photograph (Image 2: Blue seating, yellow pillars, wooden flooring) */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gold-500/30 group">
               <img
-                src="/images/restaurant-interior-hall.jpg"
+                src="./images/restaurant-interior-hall.jpg"
                 alt="Sri Konaseema Ruchulu Spacious Dining Hall with blue seating and yellow pillars"
                 className="w-full h-[380px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -74,7 +74,7 @@ export const AboutSection: React.FC = () => {
             {/* Overlapping Secondary Real Photo (Image 1: Dining environment with staff & guests) */}
             <div className="hidden sm:block absolute -bottom-8 -right-6 w-3/5 rounded-2xl overflow-hidden shadow-card-elevated border-2 border-copper-500/50 group bg-charcoal-950">
               <img
-                src="/images/restaurant-dining-atmosphere.jpg"
+                src="./images/restaurant-dining-atmosphere.jpg"
                 alt="Active family dining atmosphere and caring staff at Sri Konaseema Ruchulu"
                 className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700"
               />

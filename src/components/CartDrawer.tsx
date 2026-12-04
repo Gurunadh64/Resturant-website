@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
-import { useOrderTracking } from '../context/OrderTrackingContext';
+import { useOrderTracking, buildTrackingUrl } from '../context/OrderTrackingContext';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { PaymentMethod } from '../types';
 
@@ -391,13 +391,13 @@ export const CartDrawer: React.FC = () => {
                     <input
                       type="text"
                       readOnly
-                      value={`${window.location.origin}/?track=${completedOrder.orderId}`}
+                      value={buildTrackingUrl(completedOrder.orderId)}
                       className="flex-1 bg-charcoal-950 border border-charcoal-700 rounded-xl px-2.5 py-1.5 text-[11px] font-mono text-gold-300 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => {
-                        navigator.clipboard.writeText(`${window.location.origin}/?track=${completedOrder.orderId}`);
+                        navigator.clipboard.writeText(buildTrackingUrl(completedOrder.orderId));
                         setLinkCopied(true);
                         setTimeout(() => setLinkCopied(false), 2000);
                       }}
@@ -424,7 +424,7 @@ export const CartDrawer: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        const trackingUrl = `${window.location.origin}/?track=${completedOrder.orderId}`;
+                        const trackingUrl = buildTrackingUrl(completedOrder.orderId);
                         const cleanPhone = completedOrder.customerPhone.replace(/\D/g, '');
                         const phoneWithCountry = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
                         const msg = `*Sri Konaseema Ruchulu* 🌾\nNamaskaram *${completedOrder.customerName}* Garu!\nYour food order #${completedOrder.orderId} is confirmed.\n📍 Track your live delivery here: ${trackingUrl}\nDhanyavaadamulu! 🙏`;

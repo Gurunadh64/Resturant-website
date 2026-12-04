@@ -35,10 +35,19 @@ const OrderTrackingContext = createContext<OrderTrackingContextType | undefined>
 
 const STORAGE_KEY = 'skr_tracked_orders_v1';
 
+export const buildTrackingUrl = (orderId: string): string => {
+  if (typeof window === 'undefined') {
+    return `http://localhost:3000/?track=${orderId}`;
+  }
+  const basePath = window.location.pathname.endsWith('/')
+    ? window.location.pathname
+    : `${window.location.pathname}/`;
+  return `${window.location.origin}${basePath}?track=${orderId}`;
+};
+
 // Seed demo order so users can test immediately
 const createDefaultDemoOrder = (): TrackedOrder => {
   const orderId = 'SKR-842910';
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
   return {
     orderId,
     customerName: 'Srinivasa Rao',
@@ -61,7 +70,7 @@ const createDefaultDemoOrder = (): TrackedOrder => {
     total: 1048,
     paymentMethod: 'upi',
     paymentStatus: 'paid',
-    trackingUrl: `${origin}/?track=${orderId}`,
+    trackingUrl: buildTrackingUrl(orderId),
     outForDeliveryNotified: false,
     createdAt: new Date().toISOString()
   };
@@ -110,7 +119,7 @@ export const OrderTrackingProvider: React.FC<{ children: React.ReactNode }> = ({
         const stub: TrackedOrder = {
           ...createDefaultDemoOrder(),
           orderId: trackParam,
-          trackingUrl: `${window.location.origin}/?track=${trackParam}`
+          trackingUrl: buildTrackingUrl(trackParam)
         };
         setActiveOrder(stub);
         setIsTrackingModalOpen(true);
@@ -127,7 +136,7 @@ export const OrderTrackingProvider: React.FC<{ children: React.ReactNode }> = ({
         const stub: TrackedOrder = {
           ...createDefaultDemoOrder(),
           orderId: orderOrId,
-          trackingUrl: `${window.location.origin}/?track=${orderOrId}`
+          trackingUrl: buildTrackingUrl(orderOrId)
         };
         setActiveOrder(stub);
       }
@@ -151,8 +160,7 @@ export const OrderTrackingProvider: React.FC<{ children: React.ReactNode }> = ({
     paymentMethod: PaymentMethod;
     paymentStatus: string;
   }): TrackedOrder => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
-    const trackingUrl = `${origin}/?track=${receipt.orderId}`;
+    const trackingUrl = buildTrackingUrl(receipt.orderId);
 
     const newOrder: TrackedOrder = {
       orderId: receipt.orderId,
@@ -210,8 +218,7 @@ export const OrderTrackingProvider: React.FC<{ children: React.ReactNode }> = ({
     order: TrackedOrder,
     channel: 'whatsapp' | 'sms' = 'whatsapp'
   ) => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
-    const trackingUrl = order.trackingUrl || `${origin}/?track=${order.orderId}`;
+    const trackingUrl = buildTrackingUrl(order.orderId);
     const cleanPhone = order.customerPhone.replace(/\D/g, '');
     const phoneWithCountry = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
 

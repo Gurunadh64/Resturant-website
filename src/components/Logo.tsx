@@ -27,7 +27,7 @@ export const Logo: React.FC<LogoProps> = ({
       {/* Circular Emblem Crest */}
       <div className={`relative ${currentSize.img} flex-shrink-0 transition-transform duration-300 group-hover:scale-105`}>
         <img
-          src="/images/logo.svg"
+          src="./images/logo.svg"
           alt="Sri Konaseema Ruchulu Family Restaurant Emblem Logo"
           className="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(212,175,55,0.4)]"
         />
