@@ -190,45 +190,52 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 6 Special Restaurant Features Grid (as specified in Restaurant Information) */}
-        <div className="mt-8">
-          <div className="text-center mb-10">
-            <h3 className="text-xl sm:text-2xl font-display font-bold text-cream-50">
+        {/* 6 Special Restaurant Features Grid (Compact Mini Cards) */}
+        <div className="mt-6">
+          <div className="text-center mb-5">
+            <h3 className="text-lg sm:text-xl font-display font-bold text-cream-50">
               {t('aboutHighlightsTitle')}
             </h3>
-            <p className="text-xs sm:text-sm text-gold-400/90 font-telugu mt-1">
+            <p className="text-[11px] sm:text-xs text-gold-400/90 font-telugu mt-0.5">
               శ్రీ కోనసీమ రుచులు అందించే విశేష సదుపాయాలు
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {RESTAURANT_INFO.features.map((feat, idx) => (
-              <div 
-                key={idx}
-                className="p-6 rounded-2xl bg-charcoal-850/90 border border-charcoal-800 hover:border-gold-500/40 transition-all duration-300 hover:-translate-y-1 group shadow-md"
-              >
-                <div className="w-12 h-12 rounded-xl bg-charcoal-900 border border-charcoal-700 flex items-center justify-center mb-4 group-hover:border-gold-500/60 transition-colors">
-                  {idx === 0 && <Flame className="w-6 h-6 text-guntur-500 group-hover:scale-110 transition-transform" />}
-                  {idx === 1 && <Users className="w-6 h-6 text-copper-400 group-hover:scale-110 transition-transform" />}
-                  {idx === 2 && <Sparkles className="w-6 h-6 text-gold-400 group-hover:scale-110 transition-transform" />}
-                  {idx === 3 && <Car className="w-6 h-6 text-leaf-400 group-hover:scale-110 transition-transform" />}
-                  {idx === 4 && <Bath className="w-6 h-6 text-blue-400 group-hover:scale-110 transition-transform" />}
-                  {idx === 5 && <HeartHandshake className="w-6 h-6 text-gold-300 group-hover:scale-110 transition-transform" />}
-                </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 max-w-6xl mx-auto">
+            {RESTAURANT_INFO.features.map((feat, idx) => {
+              const FeatureIcons = [
+                <Flame className="w-4 h-4 text-guntur-500 group-hover:scale-110 transition-transform" />,
+                <Users className="w-4 h-4 text-copper-400 group-hover:scale-110 transition-transform" />,
+                <Sparkles className="w-4 h-4 text-gold-400 group-hover:scale-110 transition-transform" />,
+                <Car className="w-4 h-4 text-leaf-400 group-hover:scale-110 transition-transform" />,
+                <Bath className="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform" />,
+                <HeartHandshake className="w-4 h-4 text-gold-300 group-hover:scale-110 transition-transform" />,
+              ];
 
-                <h4 className="text-base sm:text-lg font-bold text-cream-50 mb-1">
-                  {language === 'te' ? feat.teluguTitle : feat.title}
-                </h4>
-                {language !== 'te' && (
-                  <p className="text-xs font-telugu text-gold-500/80 mb-2">
-                    {feat.teluguTitle}
+              return (
+                <div 
+                  key={idx}
+                  title={feat.desc}
+                  className="p-3 rounded-xl bg-charcoal-850/90 border border-charcoal-800 hover:border-gold-500/50 hover:bg-charcoal-800/80 transition-all duration-200 hover:-translate-y-0.5 group shadow-sm flex flex-col items-center text-center"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-charcoal-900 border border-charcoal-700 flex items-center justify-center mb-2 group-hover:border-gold-500/60 transition-colors">
+                    {FeatureIcons[idx]}
+                  </div>
+
+                  <h4 className="text-xs font-bold text-cream-50 leading-tight">
+                    {language === 'te' ? feat.teluguTitle : feat.title}
+                  </h4>
+                  {language !== 'te' && (
+                    <p className="text-[10px] font-telugu text-gold-500/85 mt-0.5 leading-tight">
+                      {feat.teluguTitle}
+                    </p>
+                  )}
+                  <p className="text-[10px] text-cream-300/85 leading-snug mt-1.5 line-clamp-2">
+                    {feat.desc}
                   </p>
-                )}
-                <p className="text-xs sm:text-sm text-cream-300 leading-relaxed">
-                  {feat.desc}
-                </p>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
