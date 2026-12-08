@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { 
   Star, 
   MapPin, 
@@ -24,7 +24,7 @@ export const Hero: React.FC = () => {
       {/* Background Image with Dark & Light Vignette and Golden Ambiance */}
       <div className="absolute inset-0 z-0">
         <img
-          src="./images/restaurant-dining-atmosphere.jpg"
+          src="./images/restaurant-dining-atmosphere.webp"
           alt="Sri Konaseema Ruchulu Family Restaurant Dining Environment"
           className="w-full h-full object-cover object-center transform scale-105 filter brightness-[0.4] dark:brightness-[0.35] contrast-[1.12]"
         />
@@ -255,3 +255,4 @@ export const Hero: React.FC = () => {
     </section>
   );
 };
+

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { 
   HeartHandshake, 
   Sparkles, 
@@ -27,7 +27,7 @@ export const AboutSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-3">
             <Sparkles className="w-4 h-4" />
-            <span>{language === 'te' ? 'మా వారసత్వం' : 'Our Andhra Heritage'}</span>
+            <span>{language === 'te' ? 'à°®à°¾ à°µà°¾à°°à°¸à°¤à±à°µà°‚' : 'Our Andhra Heritage'}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-cream-50 leading-tight mb-3">
@@ -35,7 +35,7 @@ export const AboutSection: React.FC = () => {
           </h2>
 
           <p className="font-telugu text-gold-400 text-base sm:text-lg">
-            ఆంధ్రప్రదేశ్ సంప్రదాయ కోనసీమ రుచులు • పిడుగురాళ్ల బైపాస్
+            à°†à°‚à°§à±à°°à°ªà±à°°à°¦à±‡à°¶à± à°¸à°‚à°ªà±à°°à°¦à°¾à°¯ à°•à±‹à°¨à°¸à±€à°® à°°à±à°šà±à°²à± â€¢ à°ªà°¿à°¡à±à°—à±à°°à°¾à°³à±à°² à°¬à±ˆà°ªà°¾à°¸à±
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export const AboutSection: React.FC = () => {
             {/* Primary Real Interior Photograph (Image 2: Blue seating, yellow pillars, wooden flooring) */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gold-500/30 group">
               <img
-                src="./images/restaurant-interior-hall.jpg"
+                src="./images/restaurant-interior-hall.webp"
                 alt="Sri Konaseema Ruchulu Spacious Dining Hall with blue seating and yellow pillars"
                 className="w-full h-[380px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -56,17 +56,17 @@ export const AboutSection: React.FC = () => {
               <div className="absolute top-4 left-4 bg-charcoal-950/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-gold-500/40 flex items-center space-x-1.5">
                 <Award className="w-4 h-4 text-gold-400" />
                 <span className="text-xs font-semibold text-cream-100">
-                  {language === 'te' ? 'ప్రత్యక్ష రెస్టారెంట్ ఇంటీరియర్' : 'Spacious AC Dining Hall'}
+                  {language === 'te' ? 'à°ªà±à°°à°¤à±à°¯à°•à±à°· à°°à±†à°¸à±à°Ÿà°¾à°°à±†à°‚à°Ÿà± à°‡à°‚à°Ÿà±€à°°à°¿à°¯à°°à±' : 'Spacious AC Dining Hall'}
                 </span>
               </div>
 
               {/* Caption on primary photo */}
               <div className="absolute bottom-4 left-4 right-4 text-left">
                 <p className="text-cream-50 font-display font-semibold text-base sm:text-lg">
-                  {language === 'te' ? 'నీలిరంగు కుషన్ సీట్లు & ఆధునిక లైటింగ్' : 'Blue Cushioned Seating & Modern Ambience'}
+                  {language === 'te' ? 'à°¨à±€à°²à°¿à°°à°‚à°—à± à°•à±à°·à°¨à± à°¸à±€à°Ÿà±à°²à± & à°†à°§à±à°¨à°¿à°• à°²à±ˆà°Ÿà°¿à°‚à°—à±' : 'Blue Cushioned Seating & Modern Ambience'}
                 </p>
                 <p className="text-cream-300 text-xs sm:text-sm">
-                  {language === 'te' ? 'కుటుంబాలకు, పెద్ద గ్రూపులకు విశాలమైన స్థలం' : 'Ample seating designed for family comfort and tour groups'}
+                  {language === 'te' ? 'à°•à±à°Ÿà±à°‚à°¬à°¾à°²à°•à±, à°ªà±†à°¦à±à°¦ à°—à±à°°à±‚à°ªà±à°²à°•à± à°µà°¿à°¶à°¾à°²à°®à±ˆà°¨ à°¸à±à°¥à°²à°‚' : 'Ample seating designed for family comfort and tour groups'}
                 </p>
               </div>
             </div>
@@ -74,7 +74,7 @@ export const AboutSection: React.FC = () => {
             {/* Overlapping Secondary Real Photo (Image 1: Dining environment with staff & guests) */}
             <div className="hidden sm:block absolute -bottom-8 -right-6 w-3/5 rounded-2xl overflow-hidden shadow-card-elevated border-2 border-copper-500/50 group bg-charcoal-950">
               <img
-                src="./images/restaurant-dining-atmosphere.jpg"
+                src="./images/restaurant-dining-atmosphere.webp"
                 alt="Active family dining atmosphere and caring staff at Sri Konaseema Ruchulu"
                 className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -82,10 +82,10 @@ export const AboutSection: React.FC = () => {
               
               <div className="absolute bottom-2.5 left-3 right-3 text-left">
                 <span className="text-[11px] font-semibold text-gold-400 block">
-                  {language === 'te' ? 'ఆప్యాయమైన ఆతిథ్యం' : 'Warm Family Dining'}
+                  {language === 'te' ? 'à°†à°ªà±à°¯à°¾à°¯à°®à±ˆà°¨ à°†à°¤à°¿à°¥à±à°¯à°‚' : 'Warm Family Dining'}
                 </span>
                 <span className="text-[10px] text-cream-300">
-                  {language === 'te' ? 'సేవా తత్పరత కలిగిన సిబ్బంది' : 'Friendly, attentive staff service'}
+                  {language === 'te' ? 'à°¸à±‡à°µà°¾ à°¤à°¤à±à°ªà°°à°¤ à°•à°²à°¿à°—à°¿à°¨ à°¸à°¿à°¬à±à°¬à°‚à°¦à°¿' : 'Friendly, attentive staff service'}
                 </span>
               </div>
             </div>
@@ -95,7 +95,7 @@ export const AboutSection: React.FC = () => {
               <HeartHandshake className="w-5 h-5 text-charcoal-950" />
               <div className="text-left leading-tight">
                 <div className="text-sm font-black">3,116+</div>
-                <div className="text-[10px] uppercase tracking-wider">{language === 'te' ? 'సంతృప్తి చెందిన కస్టమర్లు' : 'Google Reviews'}</div>
+                <div className="text-[10px] uppercase tracking-wider">{language === 'te' ? 'à°¸à°‚à°¤à±ƒà°ªà±à°¤à°¿ à°šà±†à°‚à°¦à°¿à°¨ à°•à°¸à±à°Ÿà°®à°°à±à°²à±' : 'Google Reviews'}</div>
               </div>
             </div>
           </div>
@@ -104,10 +104,10 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-6 text-left space-y-6">
             <div className="border-l-4 border-gold-500 pl-4">
               <span className="text-xs font-semibold text-gold-400 uppercase tracking-widest">
-                {language === 'te' ? 'సంప్రదాయం & నాణ్యత' : 'Culinary Traditions of Godavari'}
+                {language === 'te' ? 'à°¸à°‚à°ªà±à°°à°¦à°¾à°¯à°‚ & à°¨à°¾à°£à±à°¯à°¤' : 'Culinary Traditions of Godavari'}
               </span>
               <h3 className="text-2xl sm:text-3xl font-display font-bold text-cream-50 mt-1">
-                {language === 'te' ? 'కోనసీమ పల్లెటూరి రుచుల సమాహారం' : 'Bringing Godavari Delta Richness to Piduguralla'}
+                {language === 'te' ? 'à°•à±‹à°¨à°¸à±€à°® à°ªà°²à±à°²à±†à°Ÿà±‚à°°à°¿ à°°à±à°šà±à°² à°¸à°®à°¾à°¹à°¾à°°à°‚' : 'Bringing Godavari Delta Richness to Piduguralla'}
               </h3>
             </div>
 
@@ -125,10 +125,10 @@ export const AboutSection: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-cream-100">
-                    {language === 'te' ? 'అసలైన స్థానిక మసాలాలు' : 'Authentic Andhra Spices'}
+                    {language === 'te' ? 'à°…à°¸à°²à±ˆà°¨ à°¸à±à°¥à°¾à°¨à°¿à°• à°®à°¸à°¾à°²à°¾à°²à±' : 'Authentic Andhra Spices'}
                   </h4>
                   <p className="text-xs text-cream-400 mt-0.5">
-                    {language === 'te' ? 'గుంటూరు మిర్చి, తాజా గోంగూర' : 'Real Guntur chillies & freshly plucked Gongura'}
+                    {language === 'te' ? 'à°—à±à°‚à°Ÿà±‚à°°à± à°®à°¿à°°à±à°šà°¿, à°¤à°¾à°œà°¾ à°—à±‹à°‚à°—à±‚à°°' : 'Real Guntur chillies & freshly plucked Gongura'}
                   </p>
                 </div>
               </div>
@@ -137,10 +137,10 @@ export const AboutSection: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5 text-copper-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-cream-100">
-                    {language === 'te' ? 'కుటుంబాలకు ప్రత్యేక ప్రాధాన్యత' : 'Family-Friendly Dining'}
+                    {language === 'te' ? 'à°•à±à°Ÿà±à°‚à°¬à°¾à°²à°•à± à°ªà±à°°à°¤à±à°¯à±‡à°• à°ªà±à°°à°¾à°§à°¾à°¨à±à°¯à°¤' : 'Family-Friendly Dining'}
                   </h4>
                   <p className="text-xs text-cream-400 mt-0.5">
-                    {language === 'te' ? 'సౌకర్యవంతమైన ఏసీ క్యాబిన్లు' : 'Spacious seating, AC comfort, quiet ambience'}
+                    {language === 'te' ? 'à°¸à±Œà°•à°°à±à°¯à°µà°‚à°¤à°®à±ˆà°¨ à°à°¸à±€ à°•à±à°¯à°¾à°¬à°¿à°¨à±à°²à±' : 'Spacious seating, AC comfort, quiet ambience'}
                   </p>
                 </div>
               </div>
@@ -149,10 +149,10 @@ export const AboutSection: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5 text-leaf-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-cream-100">
-                    {language === 'te' ? 'హైవే ప్రయాణికులకు అనుకూలం' : 'Highway Travellers Haven'}
+                    {language === 'te' ? 'à°¹à±ˆà°µà±‡ à°ªà±à°°à°¯à°¾à°£à°¿à°•à±à°²à°•à± à°…à°¨à±à°•à±‚à°²à°‚' : 'Highway Travellers Haven'}
                   </h4>
                   <p className="text-xs text-cream-400 mt-0.5">
-                    {language === 'te' ? 'విశాలమైన పార్కింగ్ & శుభ్రమైన సౌకర్యాలు' : 'Ample parking, fast service, sanitised rest areas'}
+                    {language === 'te' ? 'à°µà°¿à°¶à°¾à°²à°®à±ˆà°¨ à°ªà°¾à°°à±à°•à°¿à°‚à°—à± & à°¶à±à°­à±à°°à°®à±ˆà°¨ à°¸à±Œà°•à°°à±à°¯à°¾à°²à±' : 'Ample parking, fast service, sanitised rest areas'}
                   </p>
                 </div>
               </div>
@@ -161,10 +161,10 @@ export const AboutSection: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-cream-100">
-                    {language === 'te' ? 'రీజనబుల్ ధరలు' : 'Budget-Friendly Pricing'}
+                    {language === 'te' ? 'à°°à±€à°œà°¨à°¬à±à°²à± à°§à°°à°²à±' : 'Budget-Friendly Pricing'}
                   </h4>
                   <p className="text-xs text-cream-400 mt-0.5">
-                    {language === 'te' ? 'సగటున ₹200–₹400 / వ్యక్తికి' : 'Average ₹200–₹400 per person value feast'}
+                    {language === 'te' ? 'à°¸à°—à°Ÿà±à°¨ â‚¹200â€“â‚¹400 / à°µà±à°¯à°•à±à°¤à°¿à°•à°¿' : 'Average â‚¹200â€“â‚¹400 per person value feast'}
                   </p>
                 </div>
               </div>
@@ -197,7 +197,7 @@ export const AboutSection: React.FC = () => {
               {t('aboutHighlightsTitle')}
             </h3>
             <p className="text-[11px] sm:text-xs text-gold-400/90 font-telugu mt-0.5">
-              శ్రీ కోనసీమ రుచులు అందించే విశేష సదుపాయాలు
+              à°¶à±à°°à±€ à°•à±‹à°¨à°¸à±€à°® à°°à±à°šà±à°²à± à°…à°‚à°¦à°¿à°‚à°šà±‡ à°µà°¿à°¶à±‡à°· à°¸à°¦à±à°ªà°¾à°¯à°¾à°²à±
             </p>
           </div>
 
@@ -242,3 +242,4 @@ export const AboutSection: React.FC = () => {
     </section>
   );
 };
+
